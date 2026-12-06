@@ -1,0 +1,3 @@
+package com.fincore.transaction;
+import jakarta.persistence.LockModeType;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;import java.util.*;
+public interface TransactionRepository extends JpaRepository<FinancialTransaction,UUID>{org.springframework.data.domain.Page<FinancialTransaction> findBySourceAccountIdOrDestinationAccountId(UUID source,UUID destination,org.springframework.data.domain.Pageable pageable);Optional<FinancialTransaction> findByReversalOf(UUID reversalOf);@Lock(LockModeType.PESSIMISTIC_WRITE) @Query("select t from FinancialTransaction t where t.id=:id") Optional<FinancialTransaction> lockById(@Param("id")UUID id);}

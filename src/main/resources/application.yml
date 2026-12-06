@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/fincore}
+    username: ${DATABASE_USERNAME:fincore}
+    password: ${DATABASE_PASSWORD:fincore}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+fincore:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

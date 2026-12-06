@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="A friendly home for your FinCore money and transaction activity.">
+  <title>FinCore — money, made clearer</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-story">
+      <a class="brand brand-large" href="#" aria-label="FinCore home"><span class="brand-mark">f</span><span>fincore</span></a>
+      <div class="auth-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> MONEY MOVES, MAIN CHARACTER ENERGY</span>
+        <h1>Your money.<br><em>Your moment.</em></h1>
+        <p>A clean, low-stress space to track your accounts, make your next move, and keep every transaction on record.</p>
+        <div class="story-note"><span class="note-icon">✳</span><div><strong>Good money energy. Serious backend.</strong><small>Move money, see the ledger, stay in the loop. It’s all connected.</small></div></div>
+      </div>
+      <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+      <div class="auth-foot"><span>Thoughtful money tools</span><span>·</span><span>Powered by FinCore</span></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand"><a class="brand" href="#"><span class="brand-mark">f</span><span>fincore</span></a></div>
+        <span class="eyebrow muted" id="auth-eyebrow">WELCOME BACK</span>
+        <h2 id="auth-title">Good to see you.</h2>
+        <p class="auth-subtitle" id="auth-subtitle">Sign in to get back to your money space.</p>
+        <form id="auth-form" class="form-stack">
+          <label id="name-field" class="field hidden">Your name<input name="fullName" autocomplete="name" maxlength="120" placeholder="e.g. Alex Morgan"></label>
+          <label class="field">Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label class="field">Password<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="72" placeholder="At least 10 characters"></label>
+          <button class="button button-primary button-wide" type="submit" id="auth-submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch"><span id="switch-copy">New to FinCore?</span> <button type="button" class="text-button" id="auth-switch">Create an account</button></p>
+        <p class="auth-privacy">Secure sign-in. Your money space stays yours.</p>
+      </div>
+      <div class="auth-bottom">Make money moves with better energy <span>✳</span></div>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="FinCore dashboard"><span class="brand-mark">f</span><span>fincore</span></a>
+      <div class="workspace-label">YOUR MONEY SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-view="accounts"><span class="nav-icon">▤</span> My accounts</button>
+        <button class="nav-link" data-view="activity"><span class="nav-icon">↕</span> Activity</button>
+        <button class="nav-link" data-view="learn"><span class="nav-icon">✳</span> Money decoded</button>
+        <button class="nav-link hidden" data-view="reconciliation" id="recon-nav"><span class="nav-icon">⌁</span> Statement match</button>
+      </nav>
+        <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-spark">✳</div><strong>Finance, minus the fog.</strong><p>Quick explainers for the money language behind the moves.</p><button class="text-button" data-goto="learn">Get money decoded <span>→</span></button></div>
+        <button class="profile-button" id="profile-button"><span class="avatar" id="avatar">F</span><span class="profile-text"><strong id="profile-name">Your profile</strong><small id="profile-role">CUSTOMER</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="Open navigation">☰</button>
+        <div class="crumb"><span>Money space</span><span class="crumb-slash">/</span><strong id="crumb-current">Overview</strong></div>
+        <div class="topbar-actions"><span class="secure-label"><span class="secure-dot"></span> Private & secure</span><button class="button button-quiet" id="logout-button">Sign out</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view-section" id="view-dashboard">
+          <div class="page-heading heading-row"><div><div class="eyebrow muted" id="today-label">YOUR MONEY AT A GLANCE</div><h1 id="greeting">Hey there <span class="wave">✳</span></h1><p>Your balances, your activity, all in one place.</p></div><button class="button button-primary" data-action="transfer"><span class="button-plus">＋</span> Move money</button></div>
+          <div class="dashboard-grid">
+            <article class="balance-card">
+              <div class="balance-card-top"><div><span class="card-label">TOTAL BALANCE <span class="info-dot" title="The combined balance of your active INR accounts.">i</span></span><div class="balance-value" id="total-balance">₹0.00</div></div><span class="balance-chip"><span class="chip-dot"></span> ALL ACCOUNTS</span></div>
+              <div class="balance-footer"><span><span class="balance-legend"></span> Across <strong id="account-count">0 accounts</strong></span><span>Balances update when transactions post</span></div>
+              <div class="balance-decoration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="tip-card"><div class="tip-top"><span class="tip-icon">✳</span><span class="tip-tag">QUICK NOTE</span></div><h2>Your balance has<br>a paper trail.</h2><p>Every money move gets two matching entries in your ledger. That’s how we keep the numbers honest.</p><button class="text-button" data-goto="learn">How the ledger works <span>→</span></button><div class="tip-watermark">✳</div></article>
+          </div>
+
+          <div class="section-heading"><div><span class="eyebrow muted">THE MONEY MOVES</span><h2>Quick actions</h2></div><span class="section-helper">Your next move, one tap away.</span></div>
+          <div class="action-grid">
+            <button class="action-card action-deposit" data-action="deposit"><span class="action-icon">↓</span><span class="action-name">Add money</span><span class="action-description">Make a deposit into your account</span><span class="action-arrow">↗</span></button>
+            <button class="action-card action-withdraw" data-action="withdraw"><span class="action-icon">↑</span><span class="action-name">Take money out</span><span class="action-description">Withdraw from an account</span><span class="action-arrow">↗</span></button>
+            <button class="action-card action-transfer" data-action="transfer"><span class="action-icon">⇄</span><span class="action-name">Move money</span><span class="action-description">Transfer between your accounts</span><span class="action-arrow">↗</span></button>
+            <button class="action-card action-open" data-action="account"><span class="action-icon">＋</span><span class="action-name">Open an account</span><span class="action-description">Start a savings or current account</span><span class="action-arrow">↗</span></button>
+          </div>
+
+          <div class="section-heading activity-heading"><div><span class="eyebrow muted">FRESH OFF THE LEDGER</span><h2>Recent activity</h2></div><button class="text-button" data-goto="activity">See all activity <span>→</span></button></div>
+          <div class="table-card"><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>TRANSACTION</th><th>ACCOUNT</th><th>DATE</th><th>STATUS</th><th class="align-right">AMOUNT</th></tr></thead><tbody id="recent-body"></tbody></table></div><div class="empty-state hidden" id="activity-empty"><span class="empty-spark">✳</span><strong>No money moves yet</strong><p>Your transactions will show up here, with their full story.</p></div></div>
+
+          <div class="accounts-heading"><div class="section-heading"><div><span class="eyebrow muted">YOUR ACCOUNTS</span><h2>Spaces for your money</h2></div><button class="text-button" data-goto="accounts">View all <span>→</span></button></div></div>
+          <div id="dashboard-accounts" class="account-grid"></div>
+        </section>
+
+        <section class="view-section hidden" id="view-accounts">
+          <div class="page-heading heading-row"><div><div class="eyebrow muted">YOUR MONEY, ORGANIZED</div><h1>My accounts</h1><p>Each account has its own balance and transaction trail.</p></div><button class="button button-primary" data-action="account"><span class="button-plus">＋</span> New account</button></div>
+          <div class="account-grid account-grid-large" id="all-accounts"></div>
+          <div class="callout"><span class="callout-icon">i</span><div><strong>Quick tip: Savings vs. Current</strong><p>Savings accounts are a place to keep money. Current accounts are for frequent everyday activity. In this learning app, both behave the same way.</p></div></div>
+        </section>
+
+        <section class="view-section hidden" id="view-activity">
+          <div class="page-heading"><div><div class="eyebrow muted">YOUR MONEY’S PAPER TRAIL</div><h1>Activity</h1><p>Every posted transaction, in one place. Select a row to see its ledger entries.</p></div></div>
+          <div class="table-card activity-full"><div class="activity-table-wrap"><table class="activity-table"><thead><tr><th>TRANSACTION</th><th>ACCOUNT</th><th>DATE</th><th>STATUS</th><th class="align-right">AMOUNT</th></tr></thead><tbody id="activity-body"></tbody></table></div><div class="empty-state hidden" id="activity-full-empty"><span class="empty-spark">✳</span><strong>It's quiet in here</strong><p>Your transaction activity will appear here once you make your first move.</p></div></div>
+        </section>
+
+        <section class="view-section hidden" id="view-learn">
+          <div class="page-heading"><div><div class="eyebrow muted">FINANCE, MINUS THE CORPORATE SPEAK</div><h1>Money decoded</h1><p>Quick reads on the mechanics behind your money moves.</p></div></div>
+          <div class="learn-grid">
+            <article class="learn-card learn-feature"><span class="learn-number">01 / THE FOUNDATION</span><div class="learn-symbol">⇄</div><h2>Double-entry ledger</h2><p>Every transaction gets two equal entries: one debit and one credit. Think of it like a see-saw. If one side moves, the other side has to match.</p><div class="learn-example"><span>₹500 transfer</span><div><span>From account <b>− ₹500</b></span><span>To account <b>+ ₹500</b></span></div><small>Debits = credits. The books stay balanced.</small></div></article>
+            <article class="learn-card"><span class="learn-number">02 / YOUR EVERYDAY VIEW</span><span class="learn-emoji">👀</span><h2>Account balance</h2><p>The amount currently held in your account. FinCore updates it together with the ledger when a transaction posts.</p></article>
+            <article class="learn-card"><span class="learn-number">03 / YOUR SAFETY NET</span><span class="learn-emoji">🧷</span><h2>Idempotency key</h2><p>A unique request label that helps prevent accidental double-posting. Retry the same request with the same key and FinCore returns the original transaction.</p></article>
+            <article class="learn-card"><span class="learn-number">04 / THE PAPER TRAIL</span><span class="learn-emoji">📒</span><h2>Transaction ledger</h2><p>A permanent record of where money came from and where it went. Entries are kept as history; corrections should be new reversing entries.</p></article>
+            <article class="learn-card learn-note"><span class="learn-number">SIMULATION ONLY</span><span class="note-star">✳</span><h2>Real finance vibes. Simulated moves.</h2><p>FinCore doesn’t connect to banks or move real money. Every transaction here stays inside this learning app.</p></article>
+          </div>
+        </section>
+
+        <section class="view-section hidden" id="view-reconciliation">
+          <div class="page-heading"><div><div class="eyebrow muted">OPERATIONS TOOLKIT</div><h1>Statement match</h1><p>Compare an external statement with posted FinCore transactions. This never changes account balances.</p></div></div>
+          <div class="recon-layout"><article class="upload-card"><span class="upload-icon">⌁</span><h2>Bring in a statement</h2><p>Upload a CSV with columns for transaction reference, date, amount, type, and description.</p><form id="recon-form"><label class="file-drop" for="recon-file"><span class="file-plus">＋</span><strong id="file-label">Choose a CSV file</strong><small>Up to 5 MB · .csv only</small></label><input class="hidden" id="recon-file" type="file" accept=".csv,text/csv" required><button class="button button-primary button-wide" type="submit">Match statement <span>→</span></button></form><p class="format-note">For exact matching, use the FinCore transaction ID as the statement reference.</p></article><article class="recon-info"><span class="eyebrow muted">WHAT HAPPENS NEXT</span><h2>Clear results, no surprises.</h2><div class="recon-step"><span>1</span><div><strong>We check the file</strong><small>Headers, dates, amounts, and record count.</small></div></div><div class="recon-step"><span>2</span><div><strong>We compare each record</strong><small>Reference first, then amount, type, and date.</small></div></div><div class="recon-step"><span>3</span><div><strong>You get a report</strong><small>Matched, missing, duplicate, or mismatched records.</small></div></div></article></div>
+          <div id="recon-results" class="hidden"></div>
+          <div class="section-heading"><div><span class="eyebrow muted">YOUR RECENT CHECKS</span><h2>Reconciliation batches</h2></div></div><div id="recon-batches" class="batch-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="presentation">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+      <div class="modal-icon" id="modal-icon">＋</div><div class="eyebrow muted" id="modal-eyebrow">MONEY MOVE</div><h2 id="modal-title">Add money</h2><p class="modal-description" id="modal-description">Make a deposit into one of your accounts.</p>
+      <form id="transaction-form" class="form-stack">
+        <label class="field hidden" id="account-type-field">Account type<select name="accountType"><option value="SAVINGS">Savings</option><option value="CURRENT">Current</option></select></label>
+        <label class="field">From account<select name="sourceAccountNumber" id="source-account"></select></label>
+        <label class="field hidden" id="destination-field">To account<select name="destinationAccountNumber" id="destination-account"></select></label>
+        <label class="field" id="amount-field">Amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><small>INR · Use up to two decimal places.</small></label>
+        <div class="modal-hint" id="modal-hint"><span>✳</span><span>This action posts a transaction and a matching set of ledger entries.</span></div>
+        <button class="button button-primary button-wide" type="submit" id="transaction-submit">Continue <span>→</span></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="ledger-backdrop" role="presentation">
+    <section class="modal-card ledger-modal" role="dialog" aria-modal="true" aria-labelledby="ledger-title"><button class="modal-close" data-close-ledger aria-label="Close dialog">×</button><div class="eyebrow muted">THE FULL STORY</div><h2 id="ledger-title">Ledger entries</h2><p class="modal-description" id="ledger-description"></p><div class="ledger-list" id="ledger-list"></div><div class="ledger-balance"><span>Debits and credits</span><strong id="ledger-total">—</strong></div></section>
+  </div>
+</body>
+</html>

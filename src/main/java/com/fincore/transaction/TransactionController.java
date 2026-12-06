@@ -1,0 +1,22 @@
+package com.fincore.transaction;
+import com.fincore.common.ApiException;import com.fincore.common.PageRequests;import com.fincore.ledger.*;import jakarta.validation.Valid;import jakarta.validation.constraints.*;import org.springframework.security.core.Authentication;import org.springframework.web.bind.annotation.*;import java.math.BigDecimal;import java.util.*;
+import org.springframework.data.domain.*;
+import io.swagger.v3.oas.annotations.Operation;import io.swagger.v3.oas.annotations.security.SecurityRequirement;import io.swagger.v3.oas.annotations.tags.Tag;
+@RestController @RequestMapping("/api/v1/transactions") @SecurityRequirement(name="bearerAuth") @Tag(name="Transactions")
+public class TransactionController{
+ public record AmountRequest(@NotBlank String accountNumber,@NotNull @DecimalMin(value="0.01") BigDecimal amount){}
+ public record TransferRequest(@NotBlank String sourceAccountNumber,@NotBlank String destinationAccountNumber,@NotNull @DecimalMin(value="0.01") BigDecimal amount){}
+ public record TxView(UUID transactionId,String type,String status,BigDecimal amount,String currency,java.time.Instant createdAt,UUID reversalOf){}
+ public record EntryView(String accountReference,String entryType,BigDecimal amount,java.time.Instant createdAt){}
+ public record PageView<T>(List<T> content,int page,int size,long totalElements,int totalPages,boolean last){}
+ private final TransactionService service;private final LedgerRepository ledger;
+ public TransactionController(TransactionService s,LedgerRepository l){service=s;ledger=l;}
+ @Operation(summary="Deposit money",description="Posts an atomic deposit with balanced settlement and customer ledger entries.") @PostMapping("/deposit") TxView deposit(@RequestHeader(value="X-Idempotency-Key",required=false)String key,@Valid @RequestBody AmountRequest r,Authentication a){return view(service.execute("DEPOSIT",null,r.accountNumber(),r.amount(),a.getName(),key));}
+ @Operation(summary="Withdraw money",description="Posts an atomic withdrawal if the account is active and has sufficient funds.") @PostMapping("/withdraw") TxView withdraw(@RequestHeader(value="X-Idempotency-Key",required=false)String key,@Valid @RequestBody AmountRequest r,Authentication a){return view(service.execute("WITHDRAWAL",r.accountNumber(),null,r.amount(),a.getName(),key));}
+ @Operation(summary="Transfer money",description="Posts an atomic transfer between two accounts owned by the authenticated customer.") @PostMapping("/transfer") TxView transfer(@RequestHeader(value="X-Idempotency-Key",required=false)String key,@Valid @RequestBody TransferRequest r,Authentication a){return view(service.execute("TRANSFER",r.sourceAccountNumber(),r.destinationAccountNumber(),r.amount(),a.getName(),key));}
+ @Operation(summary="Reverse a posted transaction",description="Creates a compensating transaction and ledger pair. A transaction can be reversed once; retries return the existing reversal.") @PostMapping("/{id}/reversal") TxView reverse(@PathVariable UUID id,@RequestHeader(value="X-Idempotency-Key",required=false)String key,Authentication a){return view(service.reverse(id,a.getName(),key));}
+ @Operation(summary="Get transaction") @GetMapping("/{id}") TxView get(@PathVariable UUID id,Authentication a){return view(service.findOwned(id,a.getName()));}
+ @Operation(summary="List account transactions",description="Returns a page of transactions involving an account owned by the authenticated customer.") @GetMapping("/account/{number}") PageView<TxView> account(@PathVariable String number,@RequestParam(defaultValue="0")int page,@RequestParam(defaultValue="50")int size,Authentication a){Page<FinancialTransaction> results=service.forAccount(number,a.getName(),PageRequests.of(page,size));Page<TxView> mapped=results.map(TransactionController::view);return new PageView<>(mapped.getContent(),mapped.getNumber(),mapped.getSize(),mapped.getTotalElements(),mapped.getTotalPages(),mapped.isLast());}
+ @Operation(summary="Get transaction ledger",description="Returns immutable posted debit and credit entries for an owned transaction.") @GetMapping("/{id}/ledger") List<EntryView> entries(@PathVariable UUID id,Authentication a){service.findOwned(id,a.getName());return ledger.findByTransactionIdOrderByCreatedAtAsc(id).stream().map(e->new EntryView(e.getAccountRef(),e.getEntryType(),e.getAmount(),e.getCreatedAt())).toList();}
+ private static TxView view(FinancialTransaction t){return new TxView(t.getId(),t.getType(),t.getStatus(),t.getAmount(),t.getCurrency(),t.getCreatedAt(),t.getReversalOf());}
+}
