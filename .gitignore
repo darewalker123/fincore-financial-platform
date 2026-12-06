@@ -5,3 +5,5 @@ work/
 *.iml
 .vscode/
 *.log
+outputs/*.pdf
+outputs/.resume-tools/
